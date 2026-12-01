@@ -1496,3 +1496,88 @@ body {
         font-size: 11px;
     }
 }
+
+```css
+/* =================================
+   アンケート受付終了のお知らせ
+================================= */
+
+/* 受付終了カード */
+.application-closed {
+    text-align: center;
+    padding: 25px 20px;
+    background: linear-gradient(
+        120deg,
+        #FFF0F6,
+        #F5F8FF
+    );
+    border: 2px solid #E8BBD4;
+    border-radius: 18px;
+}
+
+/* 受付終了の見出し */
+.closed-status {
+    display: inline-block;
+    padding: 9px 25px;
+    margin-bottom: 15px;
+    background: #DF91B5;
+    color: #FFFFFF;
+    border-radius: 999px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    box-shadow: 0 3px 8px #D99ABF40;
+}
+
+/* お礼のタイトル */
+.closed-title {
+    margin: 8px 0 12px;
+    color: #B96791;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+/* 説明文 */
+.closed-message {
+    margin: 0;
+    color: #80677A;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* 最後のお礼 */
+.closed-thanks {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px dashed #E8BBD4;
+    color: #C66F99;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* スマートフォン */
+@media (max-width: 600px) {
+
+    .application-closed {
+        padding: 22px 13px;
+    }
+
+    .closed-status {
+        font-size: 16px;
+        padding: 9px 20px;
+    }
+
+    .closed-title {
+        font-size: 16px;
+    }
+
+    .closed-message {
+        font-size: 13px;
+    }
+
+    .closed-thanks {
+        font-size: 11px;
+    }
+
+}
+```
