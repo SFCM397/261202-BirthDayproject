@@ -418,12 +418,26 @@ function showFanList(categoryKey = "all") {
         return;
     }
 
-    // 検索バーに入力された名前を取得
-    const searchInput = document.getElementById("fan-name-search");
+    
+    // 検索文字を統一する関数
+    const normalizeSearchText = value => {
+        return String(value ?? "")
+            .normalize("NFKC")
+            .toLocaleLowerCase()
+            .replace(/\s/g, "")
+            // カタカナをひらがなに統一
+            .replace(/[ァ-ヶ]/g, char =>
+                String.fromCharCode(char.charCodeAt(0) - 0x60)
+            );
+    };
 
-    const searchWord = searchInput
-        ? searchInput.value.trim().toLocaleLowerCase()
-        : "";
+    // 検索バーに入力された名前を取得
+    const searchWord = normalizeSearchText(
+        document.getElementById("fan-name-search")?.value ?? ""
+    );
+
+    // 入力された文字を1文字ずつ分ける
+    const searchCharacters = Array.from(searchWord);
 
     // カテゴリーで絞り込む
     const categoryFiltered = categoryKey === "all"
@@ -432,12 +446,21 @@ function showFanList(categoryKey = "all") {
             return String(member[categoryKey] ?? "").trim() !== "";
         });
 
-    // 名前で絞り込む
-    const filtered = categoryFiltered.filter(member => {
-        const name = String(member.name ?? "").toLocaleLowerCase();
+    // 名前で絞り込む（入力した文字列で検索）
+const filtered = categoryFiltered.filter(member => {
 
-        return name.includes(searchWord);
-    });
+    const name = normalizeSearchText(member.name);
+
+    // 検索欄が空なら全員表示
+    if (searchWord.length === 0) {
+        return true;
+    }
+
+    // 入力した文字列が名前に含まれていれば表示
+    return name.includes(searchWord);
+
+});
+
 
     // 表示人数を更新
     if (categoryKey === "all") {
