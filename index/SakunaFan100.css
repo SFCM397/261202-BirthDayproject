@@ -1497,7 +1497,6 @@ body {
     }
 }
 
-```css
 /* =================================
    アンケート受付終了のお知らせ
 ================================= */
@@ -1580,4 +1579,156 @@ body {
     }
 
 }
-```
+
+
+/* =====================================
+   画像エリア・ランダムハート演出
+   ===================================== */
+
+/* 画像の表示エリア */
+.letter-photo-area {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* 投稿画像 */
+.letter-photo-area .letter-photo-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    position: relative;
+    z-index: 0;
+}
+
+/* 画像がない場合のカラフル背景 */
+.letter-photo-placeholder {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+
+    box-sizing: border-box;
+    padding: 15px;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            #ffffff80,
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #f6c7dc,
+            #e8d5f5,
+            #d9e9fc
+        );
+
+    color: #ffffff;
+}
+
+/* 英語タイトル */
+.placeholder-en {
+    font-size: clamp(11px, 2vw, 16px);
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 5px #a66d9580;
+}
+
+/* 投稿画像なしの文字 */
+.letter-photo-placeholder strong {
+    font-size: clamp(17px, 3vw, 24px);
+    text-shadow: 0 2px 5px #a66d9580;
+}
+
+/* サブメッセージ */
+.placeholder-message {
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-shadow: 0 1px 4px #a66d9580;
+}
+
+/* ハートを重ねるレイヤー */
+.photo-heart-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* ハート本体 */
+.photo-heart {
+    position: absolute;
+
+    color: #ffffff;
+    font-size: var(--heart-size);
+    line-height: 1;
+
+    text-shadow:
+        0 0 5px #f08bb9,
+        0 0 12px #ffffff;
+
+    opacity: 0;
+
+    animation:
+        photoHeartFade
+        var(--heart-duration)
+        ease-in-out
+        var(--heart-delay)
+        infinite;
+}
+
+/* フェードイン・フェードアウト */
+@keyframes photoHeartFade {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+
+    25% {
+        opacity: 0.9;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.7;
+        transform: scale(1.1);
+    }
+
+    75% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+
+}
+
+/* 名前表示をハートより前面にする */
+.letter-name {
+    z-index: 2;
+}
+
+/* 動きを減らす設定の端末では静止表示 */
+@media (prefers-reduced-motion: reduce) {
+
+    .photo-heart {
+        animation: none;
+        opacity: 0.3;
+    }
+
+}

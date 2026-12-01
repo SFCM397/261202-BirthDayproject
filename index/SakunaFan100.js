@@ -132,6 +132,42 @@ function safeImageURL(value) {
 
 }
 
+/* 画像エリアに表示するランダムなハート */
+
+function createPhotoHearts() {
+
+    return Array.from({ length: 10 }, () => {
+
+        // 表示位置をランダムにする
+        const left = 5 + Math.random() * 90;
+        const top = 5 + Math.random() * 90;
+
+        // ハートの大きさをランダムにする
+        const size = 12 + Math.random() * 17;
+
+        // 表示開始までの時間をランダムにする
+        const delay = Math.random() * 6;
+
+        // フェードイン・アウトの時間をランダムにする
+        const duration = 3 + Math.random() * 3;
+
+        return `
+            <span
+                class="photo-heart"
+                style="
+                    left: ${left}%;
+                    top: ${top}%;
+                    --heart-size: ${size}px;
+                    --heart-delay: ${delay}s;
+                    --heart-duration: ${duration}s;
+                "
+            >♡</span>
+        `;
+
+    }).join("");
+
+}
+
 /* 手紙カードを作る */
 
 function createLetter(member, clickable = false) {
@@ -139,23 +175,42 @@ function createLetter(member, clickable = false) {
     // 投稿画像のURLを確認
     const imageURL = safeImageURL(member.cuteMomentUrl);
 
-    // 画像がある場合
-    const image = imageURL
-        ? `
-            <img
-    class="letter-photo-img"
-    src="${escapeHTML(imageURL)}"
-    alt="${escapeHTML(member.name)}さんの投稿画像"
-    loading="lazy"
-    onerror="this.style.display='none';"
->
-        `
-        : `
-            <div class="letter-no-image">
-                <span>🎀</span>
-                <p>投稿画像はありません</p>
-            </div>
-        `;
+    // ランダムなハートを生成
+    const photoHearts = createPhotoHearts();
+
+    // 画像表示エリア
+    const image = `
+    <div class="letter-photo-area">
+
+        ${imageURL
+            ? `
+                    <img
+                        class="letter-photo-img"
+                        src="${imageURL}"
+                        alt="投稿画像"
+                    >
+                `
+            : `
+                    <div class="letter-photo-placeholder">
+                        <span class="placeholder-en">
+                            SAKUFAMI COLORFUL MEMORY
+                        </span>
+
+                        <span class="placeholder-message">
+                            みんなの「好き」がここに
+                        </span>
+                    </div>
+                `
+        }
+
+        <!-- ランダムに表示するハート -->
+        <div class="photo-heart-layer" aria-hidden="true">
+            ${photoHearts}
+        </div>
+
+    </div>
+`;
+
 
     // カード上部の共通デザイン
     const preview = `
